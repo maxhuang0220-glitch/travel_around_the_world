@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>世界街景漫步 — 第一人稱旅遊</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="streetCanvas" aria-label="第一人稱 360 度街景畫面"></canvas>
+  <div id="fadeCurtain" class="fade-curtain" aria-hidden="true"></div>
+
+  <!-- 左上角：當前地點資訊 -->
+  <header class="place-badge">
+    <h1 id="placeName">京都・三年坂</h1>
+    <div id="placeMeta" class="place-meta">日本 · 34.9969° N, 135.7805° E</div>
+    <div id="spotLabel" class="spot-label">入口石坂</div>
+  </header>
+
+  <!-- 右上角：時段切換、地點清單、全螢幕 -->
+  <div class="top-controls">
+    <div id="timeSwitch" class="segmented-control" role="group" aria-label="光線時段">
+      <button type="button" data-time="day">白天</button>
+      <button type="button" data-time="sunset">黃昏</button>
+      <button type="button" data-time="night">夜晚</button>
+    </div>
+
+    <button id="togglePlacesBtn" class="pill-btn" type="button" aria-expanded="false" aria-controls="placesDrawer">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+      <span>地點</span>
+    </button>
+
+    <button id="fullscreenBtn" class="icon-btn" type="button" aria-label="切換全螢幕" title="全螢幕">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+        <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+        <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+        <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- 可收合目的地抽屜 -->
+  <aside id="placesDrawer" class="places-drawer" aria-label="選擇旅遊街景" aria-hidden="true">
+    <div class="drawer-header">
+      <span>選擇街景</span>
+      <button id="closePlacesBtn" class="drawer-close" type="button" aria-label="關閉地點清單">×</button>
+    </div>
+    <div id="placesList" class="places-list"></div>
+  </aside>
+
+  <!-- 底部中央：街道節點與操作提示 -->
+  <div class="bottom-center">
+    <div id="hintToast" class="hint-toast">拖曳環顧 360° · 點擊地面箭頭或方向鍵前進</div>
+    <nav id="waypointsBar" class="waypoints-bar" aria-label="街道位置"></nav>
+  </div>
+
+  <!-- 右下角：羅盤與縮放控制 -->
+  <div class="nav-controls">
+    <button id="compassBtn" class="compass-btn" type="button" aria-label="重置視角朝向" title="重置視角 (R)">
+      <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+        <g id="compassNeedle">
+          <polygon points="20,6 24,20 20,17 16,20" fill="#ff7362" />
+          <polygon points="20,34 24,20 20,23 16,20" fill="rgba(255,255,255,0.75)" />
+        </g>
+        <circle cx="20" cy="20" r="2" fill="#ffffff" />
+      </svg>
+    </button>
+
+    <div class="zoom-group" role="group" aria-label="畫面縮放">
+      <button id="zoomInBtn" type="button" aria-label="拉近" title="拉近 (+)">+</button>
+      <button id="zoomOutBtn" type="button" aria-label="拉遠" title="拉遠 (−)">−</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
